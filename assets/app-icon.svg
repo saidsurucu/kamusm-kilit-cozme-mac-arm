@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  KamuSM Kilit Çözme — uygulama ikonu (kaynak, özgün çizim).
+  Resmî jar/JNLP bir uygulama ikonu taşımıyor (sitede yalnız 32px favicon var),
+  bu yüzden .icns bu SVG'den üretilir: assets/app-icon.png (1024x1024, depoda hazır).
+  Yeniden render: scripts/build.sh assets   (rsvg-convert gerekir)
+  Motif: akıllı kart + açılmış kilit (PIN/PUK kilidi çözme), kurum kırmızısı zemin.
+-->
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ef2b2d"/>
+      <stop offset="1" stop-color="#b3000c"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e8ebf0"/>
+    </linearGradient>
+    <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7d774"/>
+      <stop offset="1" stop-color="#c99a2e"/>
+    </linearGradient>
+    <linearGradient id="lock" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b3445"/>
+      <stop offset="1" stop-color="#151b26"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000" flood-opacity="0.30"/>
+    </filter>
+  </defs>
+
+  <!-- macOS ikon ızgarası: 824x824 gövde, 100px kenar boşluğu -->
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+
+  <!-- akıllı kart -->
+  <g filter="url(#shadow)" transform="rotate(-8 450 470)">
+    <rect x="190" y="300" width="520" height="340" rx="40" fill="url(#card)"/>
+    <!-- çip -->
+    <rect x="250" y="390" width="120" height="96" rx="16" fill="url(#chip)"/>
+    <path d="M250 438 H370 M310 390 V486 M250 414 H290 M330 414 H370 M250 462 H290 M330 462 H370"
+          stroke="#a87a1c" stroke-width="6" fill="none"/>
+    <!-- kart satırları -->
+    <rect x="250" y="540" width="260" height="22" rx="11" fill="#c9ced8"/>
+    <rect x="250" y="580" width="170" height="22" rx="11" fill="#c9ced8"/>
+  </g>
+
+  <!-- açılmış kilit -->
+  <g filter="url(#shadow)">
+    <!-- kanca (sol bacak gövdeden çıkmış, açık) -->
+    <path d="M600 560 V470 a95 95 0 0 1 190 0 V480"
+          stroke="#e8ebf0" stroke-width="44" stroke-linecap="round" fill="none"
+          transform="translate(0 -60)"/>
+    <rect x="560" y="530" width="270" height="230" rx="40" fill="url(#lock)"/>
+    <!-- anahtar deliği -->
+    <circle cx="695" cy="625" r="28" fill="#ef2b2d"/>
+    <rect x="683" y="635" width="24" height="62" rx="10" fill="#ef2b2d"/>
+  </g>
+</svg>
